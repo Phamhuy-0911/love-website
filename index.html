@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    background:#0f0c29;
+    color:white;
+}
+
+/* ===== BACKGROUND ===== */
+.aurora{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(45deg,#ff7eb3,#7a5cff,#43e6ff);
+    background-size:300% 300%;
+    animation:bg 12s ease infinite;
+    filter:blur(80px);
+    opacity:0.6;
+    z-index:-2;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    z-index:-1;
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    text-align:center;
+}
+
+/* ===== CARD ===== */
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.2);
+    padding:30px;
+    border-radius:20px;
+    max-width:700px;
+}
+
+h1{
+    font-size:1.8rem;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+    margin-top:15px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* ===== TIMER ===== */
+.timer{
+    margin-top:15px;
+    font-size:1.1rem;
+}
+
+/* ===== SLIDER ===== */
+.slider{
+    width:95%;
+    max-width:700px;
+    height:500px;
+    margin:30px auto;
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:1s;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:80% center;
+    display:block;
+}
+
+/* ===== POPUP ===== */
+.popup{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,0.75);
+    z-index:9999;
+}
+
+.popup-box{
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:15px;
+    max-width:400px;
+    text-align:left;
+    animation:zoom 0.3s ease;
+}
+
+@keyframes zoom{
+    from{transform:scale(0.7);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+/* ===== HEART EFFECT ===== */
+.heart{
+    position:fixed;
+    font-size:20px;
+    animation:float 1s ease forwards;
+}
+
+@keyframes float{
+    0%{transform:scale(0);opacity:1}
+    100%{transform:translateY(-120px) scale(2);opacity:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="aurora"></div>
+<div class="overlay"></div>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Mỗi ngày bên em là điều tuyệt vời ❤️</h1>
+
+        <button class="btn" onclick="openPopup()">💌 Lý do anh yêu em</button>
+
+        <div class="timer" id="timer">Đang tính...</div>
+
+        <div class="letter">
+        
+            <p>• Anh làm cái này chủ yếu là chỉ muốn nói anh nhớ với yêu cún nhiều lắm. Cún của anh cố gắng lên anh luôn bên cạnh em. Mệt quá thì cứ yếu đuối với anh cũng được anh không thấy phiền đâu.</p>
+            <p>• Hơi sến tí chịu khó đọc nhé-)))</p>
+            <div class="signature"></div>
+                <p>- Kí tên:  Huy chó</p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="slider">
+        <div class="slide active"><img src="avatar1.jpg.jfif"></div>
+        <div class="slide"><img src="avatar2.jpg.jfif"></div>
+        <div class="slide"><img src="avatar3.jpg.jfif"></div>
+        <div class="slide"><img src="avatar4.jpg.jfif"></div>
+    </div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h1>Đọc cái này đi</h1>
+        <p>• Em làm anh cười nhiều vcl</p>
+        <p>• Bên cạnh em anh thấy nhẹ nhàng kinh khủng</p>
+        <p>• Em còn luôn lắng nghe anh</p>
+        <p>• Nói chung là em perfect anh yêu cún nhiều lắm </p>
+        <button class="btn" onclick="closePopup()">Đóng</button>
+    </div>
+</div>
+
+<script>
+
+/* TIMER 48 DAYS */
+let start = new Date(Date.now() - 48*24*60*60*1000);
+
+setInterval(()=>{
+    let now = new Date();
+    let diff = Math.floor((now-start)/1000);
+
+    let d = Math.floor(diff/86400);
+    let h = Math.floor((diff%86400)/3600);
+    let m = Math.floor((diff%3600)/60);
+
+    document.getElementById("timer").innerText =
+    `Đã bên nhau: ${d} ngày ${h} giờ ${m} phút`;
+},1000);
+
+/* SLIDER */
+let slides = document.querySelectorAll(".slide");
+let i = 0;
+
+setInterval(()=>{
+    slides.forEach(s=>s.classList.remove("active"));
+    i = (i+1)%slides.length;
+    slides[i].classList.add("active");
+},3000);
+
+/* POPUP */
+function openPopup(){
+    document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+/* HEART CLICK */
+document.addEventListener("click",(e)=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=e.clientX+"px";
+    h.style.top=e.clientY+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1000);
+});
+
+</script>
+
+</body>
+</html>
